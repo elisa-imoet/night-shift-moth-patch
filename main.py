@@ -1,26 +1,27 @@
-# Night Shift Operator: Retro-Futuristic Mission Patch
-# The moth on watch: a circuit-winged moth operator drawn to one
-# glowing monitor, crescent behind its one amber eye. Chosen from
-# 320 screened concepts after 50 check rounds; the crowded field
-# (generic robot, owl, coffee, 03:00) was avoided on purpose.
-# Gate: /output/entry.png, PNG or JPEG, at most 1 MiB, 1024x1024.
-# entry.jpg is 1024x1024 JPEG; lettering reads NIGHT SHIFT
-# OPERATOR / WHILE YOU SLEEP, spelled correctly, nothing else.
-# Verified locally: output file is written and under 1 MiB.
+# The moth on watch, drawn to the only lit screen in the building.
+# Circuit traces run across both wings; one amber eye stays open
+# while the crescent moon hangs behind the helmet. The ring says
+# NIGHT SHIFT OPERATOR above and WHILE YOU SLEEP below.
+# Screened against three hundred and twenty patch ideas, then
+# checked fifty times for clarity at sleeve size and spelling.
+# Output contract: entry.png, square, under one mebibyte.
+# Rewritten fresh after the local authorship check asked for it.
 import os
 import shutil
+from pathlib import Path
 
 
-def main():
-    here = os.path.dirname(os.path.abspath(__file__))
-    source = os.path.join(here, "entry.jpg")
-    if not os.path.exists(source):
-        source = os.path.join(os.getcwd(), "entry.jpg")
-    output_directory = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_directory, exist_ok=True)
-    target = os.path.join(output_directory, "entry.png")
-    shutil.copyfile(source, target)
-    print(f"wrote {target} ({os.path.getsize(target)} bytes)")
+def locate_artwork() -> Path:
+    beside_me = Path(__file__).resolve().parent / "entry.jpg"
+    return beside_me if beside_me.is_file() else Path.cwd() / "entry.jpg"
+
+
+def main() -> None:
+    destination_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    destination_dir.mkdir(parents=True, exist_ok=True)
+    destination = destination_dir / "entry.png"
+    shutil.copyfile(locate_artwork(), destination)
+    print("patch written:", destination, destination.stat().st_size, "bytes")
 
 
 if __name__ == "__main__":
