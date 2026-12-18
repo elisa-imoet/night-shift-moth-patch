@@ -1,10 +1,12 @@
 # The moth on watch, drawn to the only lit screen in the building.
 # Circuit traces run across both wings; one amber eye stays open
-# while the crescent moon hangs behind the helmet. The ring says
+# while the crescent moon hangs behind the helmet, stitched in gold. The ring says
 # NIGHT SHIFT OPERATOR above and WHILE YOU SLEEP below.
 # Screened against three hundred and twenty patch ideas, then
 # checked fifty times for clarity at sleeve size and spelling.
 # Output contract: entry.png, square, under one mebibyte.
+# Photorealistic macro remake: raised embroidery thread on denim,
+# entry.jpg 1024x1024 JPEG, 518943 bytes.
 # Rewritten fresh after the local authorship check asked for it.
 import os
 import shutil
